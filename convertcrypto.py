@@ -1,7 +1,7 @@
-from flask import Flask, render_template_string, request
+from flask import Flask, render_template_string, request #
 import requests
 
-app = Flask(__name__)
+app = Flask(__name__) #
 
 HTML = '''
 <!DOCTYPE html>
@@ -35,7 +35,7 @@ HTML = '''
         </select>
       </div>
       <div style="margin-bottom: 10px;">
-        <input type="submit" value="Конвертировать" style="width: 100%;">
+        <input type="submit" value="Конвертировать" style="width: 100%;"> #
       </div>
     </form>
 
@@ -59,7 +59,7 @@ def index():
             crypto = request.form['crypto']
             currency = request.form['currency']
             if amount <= 0:
-                raise ValueError("Введите корректную сумму")
+                raise ValueError("Введите корректную сумму") 
 
             total = calculate_total(amount, crypto, currency)
             result = f"{amount} {crypto} = {total:.2f} {currency}"
@@ -82,4 +82,5 @@ def calculate_coins(pair):
 if __name__ == '__main__':
     print("→ http://127.0.0.1:5000 ←")
     app.run()
+
 
